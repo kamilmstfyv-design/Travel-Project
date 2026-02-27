@@ -22,7 +22,7 @@ import { Clock, MapPin } from "lucide-react"
 import { Button } from "../ui/button"
 const ResentProduct = () => {
     return (
-        <div>
+        <div className="container mx-auto px-4 pb-16">
             <Carousel opts={{
                 align: "start",
                 loop: true,
@@ -36,7 +36,7 @@ const ResentProduct = () => {
                     {packages.map((pkg, index) => (
                         <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/4">
                             <div className="p-3">
-                                <Card className="shadow-lg">
+                                <Card className="shadow-lg h-120">
                                     <CardHeader className="p-0">
                                         <div className="relative">
                                             <Image src={pkg.image} alt={pkg.title} width={500} height={500} className="w-full  object-cover h-48 rounded-t-lg" />

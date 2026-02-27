@@ -12,7 +12,7 @@ const Header = () => {
     { href: '#', icon: <Twitter size={16} /> },
   ]
   const navItems = [
-    { href: '#', label: 'Home' },
+    { href: '/', label: 'Home' },
     { href: '/about', label: 'About' },
     { href: '/contact', label: 'Contact' },
     { href: '/hotels', label: 'Hotels' },
