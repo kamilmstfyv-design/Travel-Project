@@ -1,8 +1,11 @@
-import React from 'react'
+import ContactForm from "./_components/ContactForm"
 
 const ContactPage = () => {
+
   return (
-    <div>ContactPage</div>
+    <div className="container mx-auto mt-16">
+      <ContactForm />
+    </div>
   )
 }
 

@@ -1,3 +1,4 @@
+'use client'
 import { Button } from "@/components/ui/button"
 import {
     Select,
@@ -7,13 +8,33 @@ import {
     SelectTrigger,
     SelectValue,
 } from "@/components/ui/select"
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 const MainSearch = () => {
+    const router = useRouter();
+    const [selectedSearchs, setSelectedSearchs] = useState({
+        location: '',
+        activity: '',
+        duration: '',
+        price: '',
+    })
+    const handleChange = (key: string, value: string) => {
+        setSelectedSearchs((prev) => ({ ...prev, [key]: value }));
+    };
+    const handleSearch = () => {
+        const query = new URLSearchParams(selectedSearchs).toString();
+        router.push(`/search?${query}`);
+    };
+
+
+
     return (
         <div className='relative z-50 w-full mt-8 md:mt-12 lg:mt-16 px-4 md:px-8'>
             <div className='bg-white shadow-lg py-10 px-2 
       lg:px-24 rounded-md lg:rounded-full flex flex-col md:flex-row
        items-center justify-between p-4 gap-3'>
-                <Select>
+                <Select value={selectedSearchs.location} onValueChange={(value) => handleChange('location', value)}
+                >
                     <SelectTrigger className="w-full py-6">
                         <SelectValue placeholder="Location" />
                     </SelectTrigger>
@@ -25,7 +46,7 @@ const MainSearch = () => {
                         </SelectGroup>
                     </SelectContent>
                 </Select>
-                <Select>
+                <Select value={selectedSearchs.activity} onValueChange={(value) => handleChange('activity', value)}>
                     <SelectTrigger className="w-full py-6">
                         <SelectValue placeholder="Activity" />
                     </SelectTrigger>
@@ -37,7 +58,7 @@ const MainSearch = () => {
                         </SelectGroup>
                     </SelectContent>
                 </Select>
-                <Select>
+                <Select value={selectedSearchs.duration} onValueChange={(value) => handleChange('duration', value)}>
                     <SelectTrigger className="w-full py-6">
                         <SelectValue placeholder="Duration" />
                     </SelectTrigger>
@@ -49,19 +70,7 @@ const MainSearch = () => {
                         </SelectGroup>
                     </SelectContent>
                 </Select>
-                <Select>
-                    <SelectTrigger className="w-full py-6">
-                        <SelectValue placeholder="How many days" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectGroup>
-                            <SelectItem value="0-8">0 Days - 8 Days</SelectItem>
-                            <SelectItem value="8-15">8 Days - 15 Days</SelectItem>
-                            <SelectItem value="15+">15+ Days</SelectItem>
-                        </SelectGroup>
-                    </SelectContent>
-                </Select>
-                <Select>
+                <Select value={selectedSearchs.price} onValueChange={(value) => handleChange('price', value)}>
                     <SelectTrigger className="w-full py-6">
                         <SelectValue placeholder="Price" />
                     </SelectTrigger>
@@ -74,7 +83,9 @@ const MainSearch = () => {
                     </SelectContent>
                 </Select>
 
-                <Button variant='default' className='bg-orange-500 text-white hover:bg-orange-600 py-6 px-10 rounded-full'>Search</Button>
+                <Button
+                    onClick={handleSearch}
+                    variant='default' className='bg-orange-500 text-white hover:bg-orange-600 py-6 px-10 rounded-full'>Search</Button>
             </div>
 
         </div>

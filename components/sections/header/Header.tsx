@@ -1,11 +1,15 @@
+'use client'
 import { Facebook, Instagram, Menu, MessageCircle, Phone, Search, Twitter, User } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 import React from 'react'
 import MobileMenu from './MobileMenu'
 import SearchArea from './SearchArea'
+import { usePathname } from 'next/navigation'
 
 const Header = () => {
+
+  const pathname = usePathname()
   const socials = [
     { href: '#', icon: <Facebook size={16} /> },
     { href: '#', icon: <Instagram size={16} /> },
@@ -48,16 +52,19 @@ const Header = () => {
       {/* Navbar */}
       <div className='bg-white text-black h-28 shadow flex items-center '>
         <div className='container mx-auto px-4 flex items-center justify-between'>
-          <Image
-            src="/logo.png"
-            alt="logo"
-            width={210}
-            height={50}
-            className='w-36 h-auto lg:w-52'
-          />
+          <Link href="/">
+            <Image
+
+              src="/logo.png"
+              alt="logo"
+              width={210}
+              height={50}
+              className='w-36 h-auto lg:w-52'
+            />
+          </Link>
           <nav className='hidden md:flex items-center gap-5 font-semibold text-lg'>
             {navItems.map((item, index) => (
-              <Link href={item.href} key={index} className='text-black hover:text-orange-500 transition-colors'>
+              <Link href={item.href} key={index} className={`text-black hover:text-orange-500 transition-colors ${pathname === item.href && 'text-orange-500'}`}>
                 {item.label}
               </Link>
             ))}
@@ -73,7 +80,7 @@ const Header = () => {
         </div>
       </div>
 
-    </header>
+    </header >
   )
 }
 
